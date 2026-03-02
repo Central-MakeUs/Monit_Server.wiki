@@ -27,6 +27,5 @@
 
 ## 🚀 Roadmap (Future Enhancements)
 - [ ] **`Containerization`**: Docker 도입을 통한 배포 환경 일관성 확보
-- [ ] **`Security`**: Certbot(SSL)을 통한 HTTPS 보안 프로토콜 적용
 - [ ] **`Monitoring`**: Prometheus & Grafana 연동을 통한 실시간 지표 시각화
 - [ ] **`Zero-Downtime`**: Nginx 스위칭을 활용한 완전한 무중단 배포 구현
