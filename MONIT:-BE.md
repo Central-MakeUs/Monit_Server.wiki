@@ -1,14 +1,36 @@
-🏛️ 시스템 전체 설계도 설명
-본 프로젝트는 제한된 리소스 내에서 운영의 안정성과 개발의 유연성을 동시에 확보하기 위해 다음과 같은 아키텍처를 채택하였습니다.
+🏗️ System Architecture & Roadmap
 
-VPC 및 네트워크 격리: 모든 인프라는 AWS VPC 내부의 격리된 네트워크 환경에서 안전하게 관리됩니다.
+---
 
-Nginx Reverse Proxy: 외부 트래픽의 단일 진입점으로서, 포트 번호를 기반으로 운영과 테스트 환경을 지능적으로 라우팅합니다.
+1. Overall System Design
+본 프로젝트는 단일 EC2 인스턴스 내에서 **Nginx를 활용한 환경 격리(Isolation)**를 통해 운영 안정성과 개발 효율성을 동시에 확보한 아키텍처를 지향합니다.
 
-Production (Port 8080): 사용자 서비스가 제공되는 안정적인 운영 환경입니다.
+---
 
-Staging/Test (Port 8081): 신규 기능을 실서비스 배포 전 검증하는 격리 환경입니다.
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+구성 요소 | 기술 스택 | 주요 역할
+-- | -- | --
+Infra | AWS EC2, VPC | 가상 네트워크 환경 내 단일 인스턴스 호스팅
+Proxy | Nginx | Reverse Proxy를 통한 포트 기반 트래픽 라우팅 (8080/8081)
+Backend | Spring Boot 3.x | 서비스 로직 및 API 제공
+Database | AWS RDS (MySQL) | 데이터 영속성 관리 및 환경 간 데이터 공유
+CI/CD | GitHub Actions | 브랜치별 독립 배포 자동화 파이프라인 구축
 
-독립적 CI/CD 파이프라인: GitHub Actions를 활용하여 main 및 develop 브랜치별로 독립적인 배포 자동화를 구현하였습니다.
+</body></html><!--EndFragment-->
+</body>
+</html>
 
-중앙 집중형 데이터 관리: 단일 AWS RDS(MySQL) 인스턴스를 공유하여 환경 간 데이터 정합성을 유지하고 인프라 비용을 최적화하였습니다.
+---
+
+🛠️ Key Implementation Details
+🔒 Environment Isolation (Blue-Green Logic)
+Production (Port 8080): 실제 유저가 사용하는 안정적인 서비스 환경입니다.
+
+Staging/Test (Port 8081): FCM, Apple Login 등 신규 기능을 배포 전 검증하는 격리된 테스트 환경입니다.
+
+🤖 Automation Workflow
+main 브랜치 푸시 시 운영 서버(application-prod.yml)로 자동 배포됩니다.
+
+develop 브랜치 푸시 시 테스트 서버(application-test.yml)로 자동 배포됩니다.
